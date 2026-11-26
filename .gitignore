@@ -1,0 +1,42 @@
+# Local workspace reference materials & secrets (never commit)
+Downloaded data for branding/
+Rough work By Tanveer Hussain/
+Email Text.txt
+Google maps api key.txt
+aesthetic prompt for frontend.txt
+github repo link.txt
+fs-assessment-spotter.pdf
+
+# Environment files
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+backend/.venv/
+venv/
+.venv/
+backend/db.sqlite3
+backend/staticfiles/
+*.log
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

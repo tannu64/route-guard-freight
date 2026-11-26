@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-abyss: #051016;
+  --bg-panel: rgba(8, 25, 35, 0.92);
+  --bg-card: rgba(13, 38, 52, 0.85);
+  --border-glass: rgba(182, 220, 221, 0.14);
+  --spotter-coral: #fa4659;
+  --spotter-teal: #009e8e;
+  --spotter-mint: #2dd4bf;
+  --spotter-ice: #b6dcdd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-abyss);
+  color: #f1f5f9;
+}
+
+.atmospheric-panel {
+  background:
+    radial-gradient(120% 60% at 10% 0%, rgba(0, 158, 142, 0.14) 0%, transparent 65%),
+    radial-gradient(90% 40% at 95% 0%, rgba(250, 70, 89, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(7, 22, 31, 0.97) 0%, rgba(5, 16, 22, 0.99) 100%);
+}
+
+.radar-grid-bg {
+  background-image:
+    linear-gradient(rgba(182, 220, 221, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 220, 221, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Sleek custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 16, 22, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 220, 221, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.45);
+}
+
+/* Custom Range Scrubber for 0-48h Forecast & Load Weight */
+input[type='range'].spotter-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].spotter-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(182, 220, 221, 0.16);
+}
+
+input[type='range'].spotter-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  border: 2.5px solid #051016;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.28), 0 2px 8px rgba(0, 0, 0, 0.5);
+  margin-top: -6px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type='range'].spotter-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.36), 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+input[type='range'].spotter-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(182, 220, 221, 0.16);
+}
+
+input[type='range'].spotter-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  border: 2.5px solid #051016;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.28);
+}
+
+/* MapLibre Popup Dark Glass Overrides */
+.maplibregl-popup-content {
+  background: rgba(7, 22, 31, 0.96) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(182, 220, 221, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+  color: #f8fafc !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(7, 22, 31, 0.96) !important;
+  border-bottom-color: rgba(7, 22, 31, 0.96) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #94a3b8 !important;
+  font-size: 18px !important;
+  padding: 4px 8px !important;
+  right: 2px !important;
+  top: 2px !important;
+}
+.maplibregl-popup-close-button:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(5, 16, 22, 0.72) !important;
+  color: #64748b !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #94a3b8 !important;
+}
+
+@keyframes staggerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: staggerReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.truck-pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
